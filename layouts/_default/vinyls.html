@@ -4,7 +4,7 @@
   {{ with .Content }}{{ . }}{{ end }}
 
   <div class="vinyl-grid">
-    {{ range .Site.Data.vinyls }}
+    {{ range hugo.Data.vinyls }}
     {{ $query := printf "%s %s" .artist .title | urlquery }}
     <a class="vinyl-card" href="https://www.youtube.com/results?search_query={{ $query }}" target="_blank" rel="noopener noreferrer">
       {{ if .image }}
