@@ -10,12 +10,7 @@ This short guide is meant to serve as a starting point to step up your pizza gam
 
 Below is the recipe for four pizzas, each around 280g, which makes for a pizza with a diameter of roughly 30 cm. The proportions follow baker's percentages. That is, each ingredient is expressed as a percentage of the flour weight used. This makes for easy scaling, gives you more control and precision, and allows you to easily adjust important parameters like [hydration](https://www.kingarthurbaking.com/blog/2023/01/11/bread-hydration).
 
-| Ingredient | Baker's percentage |
-| --- | --- |
-| 700g Flour | 100% |
-| 455g Water | 65% |
-| 14g Salt | 2% |
-| 2g Fresh yeast or 0.7g dry yeast | 0.3% |
+{{< dough >}}
 
 This recipe is quite forgiving. With a 65% hydration, it still gives you a "moist" dough without making it too complicated to handle. There's a nice saltiness to the dough without going overboard, and yes, you really only need this small amount of yeast. Let time be your friend and you'll get an airy crust without any of that yeasty flavor that you often taste with fast-fermented products.
 

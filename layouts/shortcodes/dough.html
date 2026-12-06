@@ -1,0 +1,36 @@
+<style>
+#dough .num { display: inline-block; width: 2.5em; text-align: right; }
+#dough input.num { padding: 0; border: none; border-bottom: 1px dotted; background: none; font: inherit; color: inherit; }
+</style>
+<table id="dough">
+<thead><tr><th>Ingredient</th><th>Baker's percentage</th></tr></thead>
+<tbody>
+<tr><td><input class="num" id="F" inputmode="decimal" value="700">g Flour for <input class="num" id="n" inputmode="decimal" value="4" style="width: 1.5em"> pizzas</td><td><span class="num">100</span>%</td></tr>
+<tr><td><span class="num" id="W"></span>g Water</td><td><input class="num" id="h" inputmode="decimal" value="65">%</td></tr>
+<tr><td><span class="num" id="S"></span>g Salt</td><td><input class="num" id="s" inputmode="decimal" value="2">%</td></tr>
+<tr><td><span class="num" id="Y"></span>g Yeast
+<label><input type="radio" name="yeast" checked> fresh</label>
+<label><input type="radio" name="yeast" id="dry"> dry</label></td>
+<td><input class="num" id="y" inputmode="decimal" value="0.3">%</td></tr>
+</tbody>
+</table>
+<script>
+(() => {
+  const d = document.getElementById('dough');
+  const el = id => d.querySelector('#' + id);
+  const v = id => +el(id).value;
+  const per = 175; // g flour per pizza: 700 g for 4 in the original recipe
+  function update() {
+    const F = v('F');
+    el('W').textContent = (F * v('h') / 100).toFixed(0);
+    el('S').textContent = (F * v('s') / 100).toFixed(1);
+    el('Y').textContent = (F * v('y') / 100 / (el('dry').checked ? 3 : 1)).toFixed(1); // dry = fresh / 3
+  }
+  d.addEventListener('input', e => {
+    if (e.target.id === 'n') el('F').value = (per * v('n')).toFixed(0);
+    if (e.target.id === 'F') el('n').value = +(v('F') / per).toFixed(1);
+    update();
+  });
+  update();
+})();
+</script>
